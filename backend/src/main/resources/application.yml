@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/receiptflow
+    username: receiptflow
+    password: receiptflow
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+  jackson:
+    time-zone: Asia/Seoul
+
+storage:
+  type: local # local or s3
+  local:
+    base-path: ./uploads
+  s3:
+    bucket: receiptflow
+    region: ap-northeast-2
+    endpoint: http://localhost:9000
+    access-key: minioadmin
+    secret-key: minioadmin
+
+ocr:
+  ai-service-base-url: http://localhost:8000
+  poll-delay-ms: 1000
+  poll-max-attempts: 5
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui
