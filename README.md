@@ -19,6 +19,8 @@ ai-service/   # FastAPI OCR/AI service
 
 ### Run
 
+Set `DB_USERNAME` and `DB_PASSWORD` in your shell before running. For S3 storage also supply `S3_ACCESS_KEY` and `S3_SECRET_KEY`. See `.env.example` for variable names; the application does not automatically load that file. Rotate any previous development credentials if used outside a disposable local database.
+
 ```bash
 cd backend
 gradle bootRun
@@ -105,6 +107,6 @@ curl http://localhost:8000/ocr/<task_id>
 
 ## Infrastructure
 
-- PostgreSQL: `receiptflow` DB with user/password `<configure with DB_USERNAME and DB_PASSWORD>` (update `backend/src/main/resources/application.yml` as needed).
+- PostgreSQL: configure a local database and export unique `DB_USERNAME` and `DB_PASSWORD` before startup.
 - Redis: running on `localhost:6379` for Celery broker/result backend.
 - Storage: local filesystem by default (`./uploads`), with optional S3-compatible storage (see `storage.*` properties).

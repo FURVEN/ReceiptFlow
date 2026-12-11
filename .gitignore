@@ -1,0 +1,18 @@
+# Local environment/secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+application-local.yml
+application-local.yaml
+# Build and runtime files
+.gradle/
+build/
+uploads/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+.vscode/
